@@ -7,9 +7,9 @@ const Config = Schema.object({})
 
 export default function createFeature({ desktopHost }: FeatureRuntime) {
   return channelFeature({ id: 'notification-windows', name: 'Windows 系统通知',
-    description: '在运行 AUTO-MASC 的 Windows 桌面上显示通知', config: Config,
+    description: '在运行 MASzuran 的 Windows 桌面上显示通知', config: Config,
     capabilities: { format: 'text', maxTitle: 64, maxBody: 200 },
-    available: () => process.platform !== 'win32' || !desktopHost?.notify ? '需要由 AUTO-MASC Windows 桌面客户端启动后端' : undefined,
+    available: () => process.platform !== 'win32' || !desktopHost?.notify ? '需要由 MASzuran Windows 桌面客户端启动后端' : undefined,
     async send(_config, message) {
       if (!await desktopHost?.notify?.({ title: message.title, body: message.text, path: message.path })) {
         throw new NotificationError('系统未显示通知，请检查 Windows 通知权限及应用安装状态')
