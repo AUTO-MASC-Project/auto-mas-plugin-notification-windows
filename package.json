@@ -30,7 +30,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "MASzuran notification-windows Cordis component",
+  "description": "MASuzuran notification-windows Cordis component",
   "mas": {
     "hidden": false,
     "category": "notification",
